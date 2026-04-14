@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NutriSense AI - AI Plate Scanner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Manrope', sans-serif; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#2e7d32",
+                        "on-surface-variant": "#40493d",
+                        "surface-container-highest": "#dfe3e1",
+                        "error-container": "#ffdad6",
+                        "primary": "#0d631b",
+                        "on-secondary-fixed-variant": "#004a75",
+                        "inverse-primary": "#88d982",
+                        "surface-bright": "#f6faf7",
+                        "surface-container": "#ebefec",
+                        "outline-variant": "#bfcaba",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#51b2fe",
+                        "background": "#f6faf7",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#ad5600",
+                        "error": "#ba1a1a",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#f1f5f2",
+                        "primary-fixed": "#a3f69c",
+                        "surface-variant": "#dfe3e1",
+                        "on-primary-fixed-variant": "#005312",
+                        "secondary": "#00639a",
+                        "on-tertiary-fixed": "#311300",
+                        "surface-tint": "#1b6d24",
+                        "on-tertiary-container": "#ffeee6",
+                        "on-secondary-container": "#00436a",
+                        "on-primary-container": "#cbffc2",
+                        "secondary-fixed": "#cee5ff",
+                        "tertiary-fixed-dim": "#ffb786",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e5e9e6",
+                        "secondary-fixed-dim": "#96ccff",
+                        "on-background": "#181d1b",
+                        "surface": "#f6faf7",
+                        "on-tertiary-fixed-variant": "#723600",
+                        "on-surface": "#181d1b",
+                        "tertiary-fixed": "#ffdcc6",
+                        "on-error": "#ffffff",
+                        "outline": "#707a6c",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#2d3130",
+                        "inverse-on-surface": "#eef2ef",
+                        "on-primary-fixed": "#002204"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface min-h-screen">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 z-50 bg-emerald-50 dark:bg-zinc-900 flex flex-col py-8 px-4 gap-2">
+<div class="font-['Manrope'] text-2xl font-black text-emerald-900 dark:text-emerald-50 mb-8 px-4">NutriSense AI</div>
+<nav class="flex-1 space-y-1">
+<a class="text-zinc-600 dark:text-zinc-400 px-4 py-3 flex items-center gap-3 hover:bg-white/50 dark:hover:bg-emerald-800/20 transition-all hover:translate-x-1 duration-200 font-['Inter'] text-sm font-medium tracking-tight" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<!-- Active Tab: Plate Scanner -->
+<a class="bg-white dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-100 rounded-xl px-4 py-3 shadow-sm flex items-center gap-3 transition-all hover:translate-x-1 duration-200 font-['Inter'] text-sm font-medium tracking-tight" href="#">
+<span class="material-symbols-outlined" data-icon="camera_enhance">camera_enhance</span>
+                Plate Scanner
+            </a>
+<a class="text-zinc-600 dark:text-zinc-400 px-4 py-3 flex items-center gap-3 hover:bg-white/50 dark:hover:bg-emerald-800/20 transition-all hover:translate-x-1 duration-200 font-['Inter'] text-sm font-medium tracking-tight" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+                Nutrient Insights
+            </a>
+<a class="text-zinc-600 dark:text-zinc-400 px-4 py-3 flex items-center gap-3 hover:bg-white/50 dark:hover:bg-emerald-800/20 transition-all hover:translate-x-1 duration-200 font-['Inter'] text-sm font-medium tracking-tight" href="#">
+<span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span>
+                Nudge History
+            </a>
+<a class="text-zinc-600 dark:text-zinc-400 px-4 py-3 flex items-center gap-3 hover:bg-white/50 dark:hover:bg-emerald-800/20 transition-all hover:translate-x-1 duration-200 font-['Inter'] text-sm font-medium tracking-tight" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+                Profile
+            </a>
+</nav>
+<div class="mt-auto px-4">
+<button class="w-full py-4 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/20 active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="add_a_photo">add_a_photo</span>
+                Quick Scan
+            </button>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-40 bg-surface/80 dark:bg-zinc-950/80 backdrop-blur-md shadow-sm dark:shadow-none flex justify-between items-center px-6 h-16 ml-64 overflow-hidden" style="width: calc(100% - 16rem);">
+<div class="flex items-center gap-2">
+<span class="font-['Manrope'] font-semibold tracking-tight text-emerald-800 dark:text-emerald-100">Plate Scanner</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-zinc-500 hover:bg-emerald-50 dark:hover:bg-emerald-900/40 rounded-full transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-zinc-500 hover:bg-emerald-50 dark:hover:bg-emerald-900/40 rounded-full transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden">
+<img alt="User profile photo" data-alt="close-up portrait of a professional man with a kind expression in soft daylight, clean and modern aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMKPePAZhsgUfzxSJAHzb3YMzQxKCucsem4Bby8ykBbITlGOYSByhWYkxhREFE-xZoyE9suAyI6WbJaFHtAN8xYmIenNUf_3hzWszt4dI2ytD9Ez1VySWmS6L76k-EPVfhahtN0PiE5qFcFdEoLQ2TXFm8Iz3370R3R65h91o2TdLVNAdfXMIGnPsq0HEuEuys-4ePtb2YM_ijlxBpTWcuTp3ULy2RpdjYb6hyZ_9-ZqvjZg0_VwDcAYD0RAj7wqB957O_cr2zcag"/>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="ml-64 pt-24 p-8 min-h-screen">
+<div class="max-w-6xl mx-auto">
+<!-- Header Section -->
+<div class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="max-w-xl">
+<span class="text-xs font-bold tracking-[0.2em] text-primary uppercase mb-2 block">Visual Nutrition Intelligence</span>
+<h1 class="text-5xl font-black text-on-surface leading-tight tracking-tight mb-4">The Intelligent Plate.</h1>
+<p class="text-on-surface-variant text-lg leading-relaxed">Our AI analyzes your meal with clinical precision, identifying ingredients and volume to curate your daily nutrient profile.</p>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- 1. Large Central Scanner Area (7 cols) -->
+<div class="lg:col-span-7 group relative aspect-[4/5] rounded-[2rem] overflow-hidden bg-surface-container-low shadow-sm">
+<img alt="Gourmet meal on a white plate" class="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-700" data-alt="overhead shot of a minimalist gourmet plate with grilled salmon, bright green asparagus, and golden quinoa on a textured stone surface with natural side lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCa7rZk_sSF-6I7ratA5fGe4Iju0A3nYY7_JwGUeN9t9Y-0W1E54CeR_T8iiENCXOidrqknmZqwWtosnUMN6N4gapuskctSlGqaOc0mXetcMk-5GnDXFJKRUS-Wv2CrNfNUtkO2biagec5PAi7wQNkRcWZntLp-9bWN5glNU5um9gGT_riQP-7oRn58IJtnxv86w3JPp6HHWxOvfjJPrsfkedhtrJhD3WJ76PqXAmGuuHMrfO0KfSn4lF6xdcfn-_7zY5JOLrDuqfY"/>
+<!-- Scanning Overlay Effect -->
+<div class="absolute inset-0 border-[32px] border-surface/30 backdrop-blur-[2px] pointer-events-none"></div>
+<!-- Ingredient Analysis Overlays (The "Intelligence" Layer) -->
+<div class="absolute top-1/4 left-1/4 bg-surface/70 backdrop-blur-xl p-3 rounded-2xl shadow-xl flex items-center gap-3 animate-pulse border border-white/20">
+<div class="w-2 h-2 bg-primary rounded-full"></div>
+<div>
+<p class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Detected</p>
+<p class="text-sm font-bold text-on-surface">Grilled Salmon</p>
+<p class="text-[11px] text-primary font-medium">180g (High Precision)</p>
+</div>
+</div>
+<div class="absolute bottom-1/3 right-1/4 bg-surface/70 backdrop-blur-xl p-3 rounded-2xl shadow-xl flex items-center gap-3 border border-white/20">
+<div class="w-2 h-2 bg-primary-container rounded-full"></div>
+<div>
+<p class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Detected</p>
+<p class="text-sm font-bold text-on-surface">Asparagus</p>
+<p class="text-[11px] text-primary font-medium">120g (Approx.)</p>
+</div>
+</div>
+<div class="absolute bottom-20 left-1/3 bg-surface/70 backdrop-blur-xl p-3 rounded-2xl shadow-xl flex items-center gap-3 border border-white/20">
+<div class="w-2 h-2 bg-secondary-container rounded-full"></div>
+<div>
+<p class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Detected</p>
+<p class="text-sm font-bold text-on-surface">Quinoa</p>
+<p class="text-[11px] text-primary font-medium">1/2 Cup</p>
+</div>
+</div>
+<!-- Scan Animation Line -->
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary to-transparent opacity-50 blur-sm translate-y-[512px] transition-transform duration-[3s] ease-in-out"></div>
+</div>
+<!-- 2. Side Panel - Analysis & Stats (5 cols) -->
+<div class="lg:col-span-5 flex flex-col gap-6">
+<!-- Nutrient Breakdown Card -->
+<div class="bg-surface-container-lowest p-8 rounded-[2rem] shadow-sm relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="text-2xl font-black text-on-surface mb-6 tracking-tight">Macro Breakdown</h3>
+<div class="space-y-6">
+<!-- Protein -->
+<div>
+<div class="flex justify-between items-end mb-2">
+<span class="text-sm font-bold tracking-wide text-on-surface-variant uppercase">Protein</span>
+<span class="text-lg font-black text-primary">42g</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 75%;"></div>
+</div>
+</div>
+<!-- Carbs -->
+<div>
+<div class="flex justify-between items-end mb-2">
+<span class="text-sm font-bold tracking-wide text-on-surface-variant uppercase">Carbohydrates</span>
+<span class="text-lg font-black text-secondary">32g</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 45%;"></div>
+</div>
+</div>
+<!-- Fats -->
+<div>
+<div class="flex justify-between items-end mb-2">
+<span class="text-sm font-bold tracking-wide text-on-surface-variant uppercase">Healthy Fats</span>
+<span class="text-lg font-black text-tertiary">18g</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 30%;"></div>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-surface-container flex justify-between items-center">
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest">Total Energy</p>
+<p class="text-3xl font-black text-on-surface">545 <span class="text-sm font-medium opacity-60">kcal</span></p>
+</div>
+<div class="bg-primary-container/10 text-primary-container px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="auto_awesome">auto_awesome</span>
+                                    AI Verified
+                                </div>
+</div>
+</div>
+</div>
+<!-- Tips / Curator Voice Card -->
+<div class="bg-secondary-fixed p-8 rounded-[2rem] relative overflow-hidden">
+<div class="absolute -top-12 -right-12 w-32 h-32 bg-white/20 rounded-full blur-3xl"></div>
+<h4 class="text-sm font-bold tracking-[0.2em] text-on-secondary-fixed-variant uppercase mb-4">Curator's Tip</h4>
+<p class="text-on-secondary-fixed-variant font-medium leading-relaxed mb-6 italic">"To increase accuracy, ensure the plate is in direct natural light and avoid overlapping ingredients. The scanner works best with a top-down perspective."</p>
+<div class="flex gap-4">
+<div class="flex items-center gap-2 text-xs font-bold text-on-secondary-fixed-variant/70">
+<span class="material-symbols-outlined text-lg" data-icon="light_mode">light_mode</span>
+                                Natural Light
+                            </div>
+<div class="flex items-center gap-2 text-xs font-bold text-on-secondary-fixed-variant/70">
+<span class="material-symbols-outlined text-lg" data-icon="straighten">straighten</span>
+                                Proximity
+                            </div>
+</div>
+</div>
+<!-- Action Area -->
+<div class="flex gap-4 mt-2">
+<button class="flex-1 py-5 bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-2xl font-black text-lg shadow-xl shadow-primary/30 active:scale-95 transition-all duration-200 flex items-center justify-center gap-2">
+                            Log Meal
+                            <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<button class="w-20 bg-surface-container-high text-on-surface rounded-2xl flex items-center justify-center hover:bg-surface-container-highest transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Detailed Ingredient List (Asymmetric Layout) -->
+<section class="mt-16 mb-24">
+<div class="flex items-end justify-between mb-8">
+<h2 class="text-3xl font-black text-on-surface tracking-tight">Ingredient Intelligence</h2>
+<button class="text-primary font-bold flex items-center gap-1 hover:underline">
+                        View Database Reference
+                        <span class="material-symbols-outlined text-sm" data-icon="open_in_new">open_in_new</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-low p-6 rounded-[1.5rem] border-l-4 border-primary">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary" data-icon="set_meal">set_meal</span>
+</div>
+<span class="text-[10px] font-black bg-primary/10 text-primary px-2 py-1 rounded">MATCH: 98%</span>
+</div>
+<h4 class="font-bold text-lg mb-1">Atlantic Salmon</h4>
+<p class="text-sm text-on-surface-variant mb-4">Omega-3 rich protein source. High bioavailability.</p>
+<div class="flex justify-between text-xs font-bold uppercase tracking-tighter opacity-60">
+<span>180g</span>
+<span>360 kcal</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-[1.5rem] border-l-4 border-primary-container">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary-container" data-icon="eco">eco</span>
+</div>
+<span class="text-[10px] font-black bg-primary-container/10 text-primary-container px-2 py-1 rounded">MATCH: 92%</span>
+</div>
+<h4 class="font-bold text-lg mb-1">Fresh Asparagus</h4>
+<p class="text-sm text-on-surface-variant mb-4">Prebiotic fiber. Rich in folate and Vitamin K.</p>
+<div class="flex justify-between text-xs font-bold uppercase tracking-tighter opacity-60">
+<span>120g</span>
+<span>24 kcal</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-[1.5rem] border-l-4 border-secondary">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-secondary" data-icon="grain">grain</span>
+</div>
+<span class="text-[10px] font-black bg-secondary/10 text-secondary px-2 py-1 rounded">MATCH: 85%</span>
+</div>
+<h4 class="font-bold text-lg mb-1">Organic Quinoa</h4>
+<p class="text-sm text-on-surface-variant mb-4">Complete plant protein. Complex carbohydrate.</p>
+<div class="flex justify-between text-xs font-bold uppercase tracking-tighter opacity-60">
+<span>1/2 Cup</span>
+<span>111 kcal</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Floating Action Intelligence Sheet (Glassmorphism effect) -->
+<div class="fixed bottom-8 right-8 z-50">
+<button class="flex items-center gap-3 bg-white/70 backdrop-blur-2xl border border-white/40 p-4 pl-6 rounded-full shadow-2xl hover:scale-105 transition-transform duration-300">
+<span class="text-sm font-bold text-on-surface tracking-tight">AI Insights Available</span>
+<div class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-lg" data-icon="bolt">bolt</span>
+</div>
+</button>
+</div>
+</body></html>
